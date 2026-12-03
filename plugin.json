@@ -2,8 +2,10 @@
   "apiVersion": 1,
   "id": "com.github.avenirlogos.course-planner",
   "name": "选课助手",
-  "version": "1.2.3",
+  "version": "1.2.4",
   "description": "拖拽课表、教师选择、名额概率、自动连锁换班、课程固定、冲突预演与本地方案。",
   "permissions": ["accounts", "timetable"],
+  "hostPermissions": ["https://xk.fudan.edu.cn"],
+  "accessPermissions": ["browser", "capture", "fudan-uis"],
   "pages": [{"id": "planner", "title": "选课助手", "entry": "index.html"}]
 }

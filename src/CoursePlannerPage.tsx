@@ -1,10 +1,11 @@
 import {storage as localStorage} from './shared/storage'
 import {useEffect, useMemo, useRef, useState, type PointerEvent} from 'react'
-import {addToPlan, conflicts, fromTimetable, weekText, normalizeLessons, type CourseBatch, type Lesson} from '@host/shared/course-planner'
+import {addToPlan, conflicts, fromTimetable, weekText, normalizeLessons, type CourseBatch, type Lesson} from './shared/course-planner'
 import {Icon} from '@host/renderer/src/Icon'
 import {ScheduleBoard, rowHeight, courseTone, meetingTime} from './ScheduleBoard'
 import type {ArrangeResult} from './auto-arrange'
-import type {Meeting} from '@host/shared/course-planner'
+import type {Meeting} from './shared/course-planner'
+import type {CoursePlannerTimetableAPI} from './course-batch-sync'
 import './styles/course-planner.css'
 
 const days = ['一','二','三','四','五','六','日']
@@ -118,8 +119,9 @@ export function CoursePlannerPage({username}: {username:string}) {
     async function sync() {
         setBusy(true);setError('')
         try {
-            if (!window.timetable?.courseBatch) throw Error('请重启桌面应用以加载选课接口。')
-            const result = await window.timetable.courseBatch()
+            const timetable = window.timetable as CoursePlannerTimetableAPI | undefined
+            if (!timetable?.courseBatch) throw Error('请重启桌面应用以加载选课接口。')
+            const result = await timetable.courseBatch()
             if (!result.ok) throw Error(result.error)
             const next={...result.data,lessons:normalizeLessons(result.data.lessons),selected:normalizeLessons(result.data.selected)}
             let draft=next.selected

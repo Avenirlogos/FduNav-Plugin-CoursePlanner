@@ -1,4 +1,4 @@
-import {addToPlan, conflicts, type Lesson} from '@host/shared/course-planner.ts'
+import {addToPlan, conflicts, type Lesson} from './shared/course-planner.ts'
 
 export interface ArrangeInput { plan: Lesson[]; catalog: Lesson[]; candidate: Lesson | null; pinned: string[]; maxStates?: number }
 export interface ArrangeResult { status: 'solved' | 'blocked' | 'limited'; plan: Lesson[]; explored: number }

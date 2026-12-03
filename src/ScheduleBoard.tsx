@@ -1,6 +1,6 @@
 import {useLayoutEffect, useRef, type CSSProperties, type PointerEvent} from 'react'
 import {courseStartTimes} from '@host/shared/timetable'
-import {weekText, type Lesson, type Meeting} from '@host/shared/course-planner'
+import {weekText, type Lesson, type Meeting} from './shared/course-planner'
 import {Icon} from '@host/renderer/src/Icon'
 
 export const rowHeight = 48
