@@ -1,6 +1,6 @@
 {
   "name": "fdunav-plugin-course-planner",
-  "version": "1.2.2",
+  "version": "1.2.3",
   "private": false,
   "type": "module",
   "description": "FduNav 选课助手插件。",
