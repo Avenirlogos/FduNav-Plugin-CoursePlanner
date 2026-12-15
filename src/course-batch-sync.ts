@@ -10,6 +10,7 @@ export interface CoursePlannerTimetableAPI extends TimetableAPI {
 }
 
 const courseOrigin = 'https://xk.fudan.edu.cn'
+const assetOrigin = 'https://cdn-fudan.demo.supwisdom.com'
 const capture: CaptureOptions = {
     rules: [
         {
@@ -93,7 +94,7 @@ export async function syncCourseBatch(client: PluginClient): Promise<Result<Cour
         const opened = await client.browser.open({
             url: `${courseOrigin}/`,
             title: '复旦选课 · 选择同步批次',
-            allowedOrigins: [courseOrigin],
+            allowedOrigins: [courseOrigin, assetOrigin],
             auth: 'fudan-uis',
             capture
         })
